@@ -2,6 +2,10 @@
 
 An interactive dashboard that checks the quality of electricity load data for Italy, Germany, France and Spain, and compares it with the day-ahead forecast.
 
+**[Open the live demo](https://giancathered.github.io/grid_load_check/)**
+
+![Grid Load Check showing Italy: summary figures, load against forecast, a day by hour map of forecast misses and the issue list](docs/screenshot.png)
+
 > **This code is part of a challenge**: build an app with [Claude Code](https://claude.com/claude-code) in about half an hour. It was written in a pair-programming session with Claude.
 
 ## What it does
