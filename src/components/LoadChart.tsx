@@ -1,5 +1,5 @@
 import * as d3 from 'd3'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useTween } from '../hooks/useTween'
 import { useWidth } from '../hooks/useWidth'
 import { formatDate, formatDayTime, formatNumber, RULES } from '../lib/format'
@@ -22,6 +22,9 @@ interface Frame { points: Point[]; x: Range; y: Range }
 const HEIGHT = 300
 const M = { top: 22, right: 36, bottom: 26, left: 44 }
 const LONG_RANGE = 4 * 24 * 3600 * 1000
+/** Room each axis label needs, in pixels. */
+const DATE_WIDTH = 56
+const DATE_TIME_WIDTH = 104
 
 const bisect = d3.bisector((p: Point) => p.t)
 const mix = (a: number | null, b: number | null, k: number) => (a == null || b == null ? b : a + (b - a) * k)
@@ -57,6 +60,9 @@ export function LoadChart({ points, issues, range, extent, selectedId, onRange }
   }, [points, visible, range])
   const frame = useTween(target, mixFrames)
 
+  // A touch leaves the readout open, so close it when the period changes.
+  useEffect(() => setHover(null), [range])
+
   const { x, y, load, forecast } = useMemo(() => {
     const x = d3.scaleTime().domain(frame.x).range([M.left, right])
     const y = d3.scaleLinear().domain(frame.y).range([HEIGHT - M.bottom, M.top])
@@ -84,7 +90,10 @@ export function LoadChart({ points, issues, range, extent, selectedId, onRange }
   }
 
   const long = frame.x[1] - frame.x[0] > LONG_RANGE
-  const ticks = x.ticks(Math.max(2, Math.floor(width / (long ? 80 : 130))))
+  const allTicks = x.ticks(Math.max(4, Math.floor(width / (long ? 80 : 130))))
+  const spacing = allTicks.length > 1 ? x(allTicks[1]!) - x(allTicks[0]!) : Infinity
+  const labelEvery = Math.max(1, Math.ceil((long ? DATE_WIDTH : DATE_TIME_WIDTH) / spacing))
+  const ticks = allTicks.filter((_, i) => i % labelEvery === 0)
 
   return (
     <div className="chart" ref={ref}>
@@ -99,7 +108,8 @@ export function LoadChart({ points, issues, range, extent, selectedId, onRange }
           <svg
             width={width} height={HEIGHT} tabIndex={0} role="img"
             aria-label="Actual load and forecast in GW. Use the arrow keys to read the values."
-            onPointerMove={move} onPointerLeave={() => setHover(null)}
+            className="plot" onPointerDown={move} onPointerMove={move}
+            onPointerLeave={(e) => { if (e.pointerType === 'mouse') setHover(null) }}
             onKeyDown={onKey} onBlur={() => setHover(null)}
           >
             <defs><clipPath id="plot"><rect x={M.left} y={0} width={right - M.left} height={HEIGHT} /></clipPath></defs>

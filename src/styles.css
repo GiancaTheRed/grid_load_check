@@ -68,6 +68,8 @@ button:disabled { opacity: 0.5; cursor: default; }
 
 .chart { position: relative; min-width: 0; }
 .chart svg { display: block; }
+/* Vertical swipes scroll the page, horizontal ones read the values. */
+.plot { touch-action: pan-y; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .key { display: inline-block; width: 16px; border-top: 2px solid; vertical-align: middle; margin-right: 6px; }
@@ -123,6 +125,34 @@ td select { padding: 2px 6px; }
 .badge.critical { background: color-mix(in oklab, var(--critical) 28%, var(--surface)); }
 .badge.warning { background: color-mix(in oklab, var(--warning) 40%, var(--surface)); }
 .empty-state { color: var(--muted); margin: 0; }
+
+.narrow { display: none; }
+@media (max-width: 600px) {
+  .wide { display: none; }
+  .narrow { display: inline; }
+  .card-head { flex-wrap: nowrap; align-items: start; }
+  .card-actions { flex-wrap: nowrap; flex: none; }
+  .card-actions button { padding: 5px 10px; }
+  h2 span { display: block; margin: 0; font-size: 15px; white-space: nowrap; }
+  .tile { padding: 14px; }
+  .tile strong { font-size: 21px; }
+  /* iOS zooms the page when a control with smaller text gets focus. */
+  select { font-size: 16px; }
+
+  /* Each issue becomes a small block, so its review is always in view. */
+  .table-scroll { max-height: none; }
+  thead { display: none; }
+  table, tbody { display: block; }
+  tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--grid); }
+  td { border: 0; padding: 0; white-space: normal; }
+  tr.selected { background: color-mix(in oklab, var(--forecast) 14%, transparent); }
+  tr.selected td { background: none; }
+  td:nth-child(1) { grid-area: 1 / 1; font-weight: 600; }
+  td:nth-child(5) { grid-area: 1 / 2; }
+  td:nth-child(2) { grid-area: 2 / 1; }
+  td:nth-child(3) { grid-area: 2 / 2; }
+  td:nth-child(4) { grid-area: 3 / 1 / auto / span 2; color: var(--muted); }
+}
 
 @keyframes appear { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {

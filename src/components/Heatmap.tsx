@@ -92,7 +92,7 @@ export function Heatmap({ points, range, onRange }: { points: Point[]; range: Ra
       <p className="hint" role="status">
         {active
           ? `${formatDate(active.t)}, ${String(active.hour).padStart(2, '0')}:00 – ${active.value == null ? 'no data' : `${formatSigned(active.value)} against forecast`}`
-          : 'Each column is one day. Click a day to open it in the chart.'}
+          : 'Each column is one day. Select a day to open it in the chart.'}
       </p>
     </div>
   )

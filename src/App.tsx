@@ -89,9 +89,9 @@ export default function App() {
         <Card
           title={plural(visibleIssues.length, 'issue')} {...card}
           actions={
-            <button disabled={!visibleIssues.length}
+            <button disabled={!visibleIssues.length} aria-label="Export CSV"
               onClick={() => downloadCsv(issuesToCsv(visibleIssues, visibleReviews, snapshot.country, simulated), `issues-${snapshot.country}.csv`)}>
-              Export CSV
+              <span className="wide">Export CSV</span><span className="narrow">CSV</span>
             </button>
           }
         >
